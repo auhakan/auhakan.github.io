@@ -379,11 +379,11 @@
   <section id="contact" class="contact reveal">
     <h2>Let’s talk.</h2>
     <p>Open to conversations about business analysis, data and optimization. Drop me a message below.</p>
-    <form class="mail-form" id="mail-form" action="https://formsubmit.co/auhakan@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New message from your profile website">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <form class="mail-form" id="mail-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="61f29e39-9e40-4da5-9b0d-9fb59e95d1cb">
+      <input type="hidden" name="subject" value="New message from your profile website">
+      <input type="hidden" name="from_name" value="auhakan.github.io">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="row">
         <label><span>Your name</span><input type="text" name="name" required autocomplete="name" placeholder="Jane Doe"></label>
         <label><span>Your email</span><input type="email" name="email" required autocomplete="email" placeholder="jane@company.com"></label>
@@ -494,15 +494,10 @@
     sendBtn.disabled = true; sendBtn.querySelector('span').textContent = 'Sending…';
     status.className = 'form-status'; status.textContent = '';
     try {
-      const res = await fetch('https://formsubmit.co/ajax/auhakan@gmail.com', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form)
       });
       const data = await res.json().catch(() => ({}));
-      if (/activat/i.test(data.message || '')) {
-        status.className = 'form-status ok';
-        status.textContent = 'Almost there — this form is waiting for activation. Please try again a little later.';
-        return;
-      }
       if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Failed');
       form.reset();
       status.className = 'form-status ok'; status.textContent = 'Thanks! Your message is on its way — I’ll get back to you soon. ✉️';
