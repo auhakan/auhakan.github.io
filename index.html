@@ -498,6 +498,11 @@
         method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form)
       });
       const data = await res.json().catch(() => ({}));
+      if (/activat/i.test(data.message || '')) {
+        status.className = 'form-status ok';
+        status.textContent = 'Almost there — this form is waiting for activation. Please try again a little later.';
+        return;
+      }
       if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Failed');
       form.reset();
       status.className = 'form-status ok'; status.textContent = 'Thanks! Your message is on its way — I’ll get back to you soon. ✉️';
